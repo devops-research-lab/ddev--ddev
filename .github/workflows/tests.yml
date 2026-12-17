@@ -51,7 +51,7 @@ jobs:
         '
       shell: bash
     - name: DDEV test cache
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       if: github.ref == 'refs/heads/master' && matrix.name == 'pull-push-test-platforms'
       with:
         path: ~/.ddev/testcache/tarballs
@@ -60,7 +60,7 @@ jobs:
 
           '
     - name: DDEV test cache/restore
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@v6
       if: github.ref != 'refs/heads/master' || matrix.name != 'pull-push-test-platforms'
       with:
         path: ~/.ddev/testcache/tarballs
