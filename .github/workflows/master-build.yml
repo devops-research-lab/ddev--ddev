@@ -51,7 +51,7 @@ jobs:
 
         '
     - name: save build results to cache
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: .gotmp/bin
         key: ${{ github.sha }}-${{ github.ref }}-build-most
@@ -105,7 +105,7 @@ jobs:
 
         '
     - name: Cache signed binaries
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: .gotmp/bin/windows*
         key: ${{ github.sha }}-${{ github.ref }}-signed-windows-binaries
@@ -134,7 +134,7 @@ jobs:
       with:
         go-version: '>=1.21'
     - name: restore build-most results from cache
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       id: buildmost
       with:
         path: .gotmp/bin
@@ -148,7 +148,7 @@ jobs:
         TEAM_ID: 9HQ298V2BW
       run: "set -o errexit -o pipefail\nif [ -z \"${DDEV_MACOS_SIGNING_PASSWORD}\" ] ; then echo \"DDEV_MACOS_SIGNING_PASSWORD is empty\"; exit 1; fi\nif [ -z \"${DDEV_MACOS_APP_PASSWORD}\" ] ; then echo \"DDEV_MACOS_APP_PASSWORD is empty\"; exit 1; fi\nfor item in .gotmp/bin/darwin*/ddev; do\n  echo \"Signing and notarizing ${item} ...\"\n  codesign --remove-signature \"${item}\" || true\n  curl -s https://raw.githubusercontent.com/ddev/signing_tools/master/macos_sign.sh | bash -s -  --signing-password=\"${DDEV_MACOS_SIGNING_PASSWORD}\" --cert-file=certfiles/ddev_developer_id_cert.p12 --cert-name=\"Developer ID Application: Localdev Foundation (9HQ298V2BW)\" --target-binary=\"${item}\"\n  curl -sSL -f https://raw.githubusercontent.com/ddev/signing_tools/master/macos_notarize.sh | bash -s -  --app-specific-password=${DDEV_MACOS_APP_PASSWORD} --apple-id=notarizer@localdev.foundation --primary-bundle-id=com.ddev.ddev --target-binary=\"${item}\"\ndone\n"
     - name: Save notarized binaries to cache
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: .gotmp/bin/darwin*
         key: ${{ github.sha }}-${{ github.ref }}-notarize-macos
@@ -183,7 +183,7 @@ jobs:
       with:
         fetch-depth: 0
     - name: Restore build-most builds
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       id: buildmost
       with:
         path: .gotmp/bin
@@ -194,7 +194,7 @@ jobs:
       if: steps.buildmost.outputs.cache-hit != 'true'
       run: exit 1
     - name: Restore Signed Windows artifacts
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       id: signedwindows
       with:
         path: .gotmp/bin/windows*
@@ -205,7 +205,7 @@ jobs:
       if: steps.signedwindows.outputs.cache-hit != 'true'
       run: exit 1
     - name: Restore Signed Mac artifacts
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       id: notarizedmac
       with:
         path: .gotmp/bin/darwin*
